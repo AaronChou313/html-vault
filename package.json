@@ -1,0 +1,13 @@
+{
+  "name": "html-vault",
+  "version": "1.0.0",
+  "private": true,
+  "description": "把本地文件夹变成 HTML 知识库的轻量 Web 服务",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

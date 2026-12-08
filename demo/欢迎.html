@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>欢迎来到 HTML Vault</title>
+  <link rel="stylesheet" href="assets/note.css">
+</head>
+<body>
+  <main class="page">
+    <p class="kicker">HTML Vault · 示例笔记</p>
+    <h1>你的文件夹，<br>本身就是一座知识库</h1>
+    <p class="lede">
+      这是一个纯本地的 HTML 阅读器。你把哪个文件夹加进来，它就会扫描其中的
+      <code>.html</code> 文件，整理成一棵目录树，点击就能像翻笔记一样阅读。
+    </p>
+
+    <div class="callout">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>
+      </svg>
+      <p>这些示例笔记位于项目自带的 <code>demo/</code> 文件夹里，可以随时从侧边栏移除，不会影响你的任何文件。</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>像笔记一样浏览</h3>
+        <p>左侧按层级列出所有页面，支持搜索、折叠目录、记住上次读到的那一篇。</p>
+      </div>
+      <div class="card">
+        <h3>原汁原味地渲染</h3>
+        <p>笔记里的样式、图片、脚本和相对路径资源都会随页面一起加载。</p>
+      </div>
+      <div class="card">
+        <h3>只读，且只在本机</h3>
+        <p>服务只读取已添加的文件夹，不会修改或上传其中的内容。</p>
+      </div>
+      <div class="card">
+        <h3>零依赖</h3>
+        <p>整个服务只用 Node.js 标准库写成，一条 <code>npm start</code> 即可运行。</p>
+      </div>
+    </div>
+
+    <h2>为什么要用 HTML 做笔记？</h2>
+    <p>
+      因为 HTML 是唯一一种「写的时候是什么样，十年后打开还是什么样」的文档格式。它不像 Markdown
+      需要渲染器，也不像专有格式绑定某个软件 —— 浏览器就是它永远的运行环境。
+    </p>
+    <p>
+      很多人用 SingleFile、Marxico、Typora 或自建脚本导出网页与笔记，日积月累就攒下了一个装满
+      HTML 的文件夹。HTML Vault 想做的，只是给这个文件夹配一个安静的阅读入口。
+    </p>
+
+    <blockquote>
+      <p>知识不该被锁在某个应用里。它应该只是文件，躺在你熟悉的目录中。</p>
+    </blockquote>
+
+    <h2>接下来可以试试</h2>
+    <p>
+      <a href="使用说明/如何组织你的知识库.html">如何组织你的知识库</a> —— 关于目录结构、命名和资源的建议。
+    </p>
+    <p>
+      <a href="使用说明/一篇笔记的样子.html">一篇笔记的样子</a> —— 看看 HTML 笔记能承载哪些排版元素。
+    </p>
+
+    <hr>
+
+    <p>
+      如果你已经有自己的 HTML 笔记文件夹，点击侧边栏顶部的 <strong>＋</strong> 把它加进来即可。
+      剩下的，就交给这个小小的阅读器。
+    </p>
+
+    <div class="footer">
+      <span>HTML Vault · 示例知识库</span>
+      <span>第 1 篇 / 共 3 篇</span>
+    </div>
+  </main>
+</body>
+</html>

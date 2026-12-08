@@ -1,0 +1,15 @@
+.DS_Store
+node_modules/
+data/vaults.json
+data/*.tmp
+
+data/progress.json
+data/progress.json.tmp
+
+# Local runtime data & secrets
+data/
+.env
+*.log
+*.db
+*.sqlite
+*.sqlite3

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一篇笔记的样子</title>
+  <link rel="stylesheet" href="../assets/note.css">
+</head>
+<body>
+  <main class="page">
+    <p class="kicker">使用说明 · 排版示例</p>
+    <h1>一篇笔记的样子</h1>
+    <p class="lede">
+      这一页没有讲功能，只是把常见的排版元素放进来，让你看看在阅读器里读一篇 HTML 笔记是什么感觉。
+    </p>
+
+    <h2>先看一个结构图</h2>
+    <figure>
+      <svg viewBox="0 0 680 250" role="img" aria-label="本地文件夹经过 HTML Vault 展示为可阅读笔记的示意图">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 0 10 5 0 10z" fill="#b9ab95"/>
+          </marker>
+        </defs>
+        <g font-family="-apple-system, PingFang SC, sans-serif">
+          <rect x="30" y="66" width="150" height="118" rx="12" fill="#fdf9f1" stroke="#ddd3c2"/>
+          <path d="M48 92h34M48 106h56M48 120h44M48 134h50M48 148h30" stroke="#d6cbbb" stroke-width="4" stroke-linecap="round"/>
+          <rect x="48" y="76" width="26" height="8" rx="4" fill="#c96b45"/>
+          <text x="105" y="208" text-anchor="middle" font-size="12" fill="#8a8070">本地文件夹</text>
+
+          <path d="M196 125h64" stroke="#b9ab95" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+          <text x="228" y="115" text-anchor="middle" font-size="10.5" fill="#9c9282">扫描</text>
+
+          <rect x="270" y="58" width="140" height="134" rx="12" fill="#26221c"/>
+          <text x="340" y="92" text-anchor="middle" font-size="13" fill="#f4ecdd" font-family="Iowan Old Style, Songti SC, serif">HTML Vault</text>
+          <rect x="290" y="108" width="100" height="7" rx="3.5" fill="#4a4238"/>
+          <rect x="290" y="123" width="76" height="7" rx="3.5" fill="#4a4238"/>
+          <rect x="290" y="138" width="88" height="7" rx="3.5" fill="#5c5145"/>
+          <rect x="290" y="153" width="64" height="7" rx="3.5" fill="#4a4238"/>
+          <circle cx="300" cy="111.5" r="2.4" fill="#d07148"/>
+          <text x="340" y="208" text-anchor="middle" font-size="12" fill="#8a8070">目录与搜索</text>
+
+          <path d="M426 125h60" stroke="#b9ab95" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+          <text x="456" y="115" text-anchor="middle" font-size="10.5" fill="#9c9282">渲染</text>
+
+          <rect x="502" y="44" width="150" height="162" rx="12" fill="#fffdf8" stroke="#ddd3c2"/>
+          <rect x="520" y="64" width="62" height="9" rx="4.5" fill="#c96b45" opacity=".85"/>
+          <rect x="520" y="86" width="112" height="6" rx="3" fill="#e6ddcd"/>
+          <rect x="520" y="100" width="96" height="6" rx="3" fill="#e6ddcd"/>
+          <rect x="520" y="114" width="106" height="6" rx="3" fill="#e6ddcd"/>
+          <rect x="520" y="128" width="72" height="6" rx="3" fill="#e6ddcd"/>
+          <rect x="520" y="150" width="112" height="34" rx="6" fill="#f7eee6" stroke="#efd9cc"/>
+          <text x="577" y="230" text-anchor="middle" font-size="12" fill="#8a8070">阅读页面</text>
+        </g>
+      </svg>
+      <figcaption>文件夹 → 索引 → 阅读，中间没有任何转换步骤</figcaption>
+    </figure>
+
+    <h2>排版能让文字慢下来</h2>
+    <p>
+      好的阅读体验往往来自一些不起眼的细节：行高大约在 1.8 左右，正文宽度控制在 70 个字符以内，
+      标题用它自己的节奏和正文区分开。下面的引用和提示框，就是这类页面里常见的元素。
+    </p>
+    <blockquote>
+      <p>阅读不是从第一行扫到最后一行，而是在合适的地方停下来，想一会儿。</p>
+    </blockquote>
+
+    <div class="callout">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m5 12 4.5 4.5L19 7"/>
+      </svg>
+      <p>提示框适合放「需要注意」的信息：它足够显眼，但不会打断正文的节奏。</p>
+    </div>
+
+    <h2>代码与表格</h2>
+    <p>技术笔记里少不了代码块。等宽字体、深色底，让边界一目了然：</p>
+<pre><code>function vault(folder) {
+  return scan(folder)
+    .filter(isHtml)
+    .map(toNote);
+}
+
+// 把文件夹折叠成侧边栏里的一棵目录树
+render(tree(vault("~/Notes")));</code></pre>
+
+    <p>表格用来做对照，比长段落更容易扫读：</p>
+    <table>
+      <thead>
+        <tr><th>元素</th><th>适合的场景</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>引用</td><td>摘录他人的原话、书中的段落</td></tr>
+        <tr><td>提示框</td><td>补充说明、注意事项、易错点</td></tr>
+        <tr><td>代码块</td><td>命令、配置、可复制的片段</td></tr>
+        <tr><td>表格</td><td>并列关系的对比与索引</td></tr>
+      </tbody>
+    </table>
+
+    <h2>最后</h2>
+    <p>
+      HTML 的排版能力远不止这些 —— 图表、交互、动画都可以直接写进页面。
+      而这套阅读器所做的，只是保证它们能在一个安静的地方被打开。
+    </p>
+    <p><a href="../欢迎.html">← 返回欢迎页</a> · <a href="如何组织你的知识库.html">如何组织你的知识库 →</a></p>
+
+    <div class="footer">
+      <span>HTML Vault · 示例知识库</span>
+      <span>第 3 篇 / 共 3 篇</span>
+    </div>
+  </main>
+</body>
+</html>

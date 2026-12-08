@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>如何组织你的知识库</title>
+  <link rel="stylesheet" href="../assets/note.css">
+</head>
+<body>
+  <main class="page">
+    <p class="kicker">使用说明 · 目录与命名</p>
+    <h1>如何组织你的知识库</h1>
+    <p class="lede">
+      没有强制的结构。你原有的目录长什么样，侧边栏就长什么样。下面这些做法，只是让长期积累更轻松一点。
+    </p>
+
+    <div class="toc">
+      <p>本页内容</p>
+      <ol>
+        <li><a href="#folders">用文件夹表达主题</a></li>
+        <li><a href="#naming">给笔记起一个能检索的名字</a></li>
+        <li><a href="#assets">图片与样式放在哪里</a></li>
+        <li><a href="#limits">一些边界情况</a></li>
+      </ol>
+    </div>
+
+    <h2 id="folders">用文件夹表达主题</h2>
+    <p>
+      侧边栏直接映射磁盘上的目录。一个主题一个文件夹，通常比把所有笔记平铺在一起更好找：
+    </p>
+<pre><code>我的知识库/
+├── 工作/
+│   ├── 周报/
+│   │   ├── 2026-10.html
+│   │   └── 2026-11.html
+│   └── 会议记录.html
+├── 阅读/
+│   └── 2026/
+│       └── 书摘.html
+└── 索引.html</code></pre>
+    <p>
+      默认会展开第一层目录，更深的目录保持折叠，侧边栏永远不会一次涌出几百个条目。
+      点击文件夹即可展开或收起。
+    </p>
+
+    <h2 id="naming">给笔记起一个能检索的名字</h2>
+    <p>
+      侧边栏显示的是去掉 <code>.html</code> 后缀的文件名。搜索会匹配完整路径，所以
+      <strong>文件名里带上关键词</strong>，比依赖页面内的大标题更有效。
+    </p>
+    <table>
+      <thead>
+        <tr><th>推荐</th><th>原因</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2026-11-18 产品评审.html</td><td>按时间排序天然有序，搜索日期也方便</td></tr>
+        <tr><td>Rust 所有权模型.html</td><td>主题词出现在文件名里，一搜即中</td></tr>
+        <tr><td>读书笔记 · 置身事内.html</td><td>用中点分隔类别与对象，可读性好</td></tr>
+      </tbody>
+    </table>
+    <p><small>小提示：macOS 的 Finder 文件名允许中文、空格和大部分符号，这些都能正常显示与访问。</small></p>
+
+    <h2 id="assets">图片与样式放在哪里</h2>
+    <p>
+      每篇笔记都以自己的真实路径被提供，因此相对路径资源会自然生效。常见的两种组织方式：
+    </p>
+    <div class="cards">
+      <div class="card">
+        <h3>就近存放</h3>
+        <p>在笔记旁边放一个 <code>assets/</code> 或 <code>笔记名.files/</code> 目录，适合单篇导出、资源独立的页面。</p>
+      </div>
+      <div class="card">
+        <h3>全局共享</h3>
+        <p>在知识库根目录放 <code>assets/note.css</code>，所有笔记用 <code>../assets/note.css</code> 引用，风格统一。</p>
+      </div>
+    </div>
+    <p>
+      本示例使用的是第二种：三篇笔记共用同一份 <code>assets/note.css</code>。样式只写一次，
+      换配色时改一个文件就行。
+    </p>
+
+    <h2 id="limits">一些边界情况</h2>
+    <p>
+      <span class="pill">只索引 HTML</span>
+      <span class="pill">跳过隐藏目录</span>
+      <span class="pill">忽略 node_modules</span>
+    </p>
+    <p>
+      知识库只把 <code>.html</code> 和 <code>.htm</code> 视为笔记，其他文件仍然可以作为资源被访问。
+      以 <code>.</code> 开头的文件与目录（例如 <code>.git</code>）、<code>node_modules</code> 等会被跳过，
+      避免把构建产物误当成笔记。
+    </p>
+    <div class="callout">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3 3.5 20h17L12 3Z"/><path d="M12 9v5M12 17.2v.3"/>
+      </svg>
+      <p>页面里的脚本会在沙箱化的 iframe 中运行，无法修改外层界面；但请只添加你信任的文件夹。</p>
+    </div>
+
+    <hr>
+    <p><a href="../欢迎.html">← 返回欢迎页</a></p>
+
+    <div class="footer">
+      <span>HTML Vault · 示例知识库</span>
+      <span>第 2 篇 / 共 3 篇</span>
+    </div>
+  </main>
+</body>
+</html>

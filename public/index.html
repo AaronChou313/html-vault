@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>HTML Vault · 本地知识库</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.6-3.6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h3.6l2 2h7.4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h7.2L19 9.3v11.2H6Z"/><path d="M13 3.5v6h6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.4 5.7"/><path d="M20 4.5V11h-6.5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="m20 4-9 9"/><path d="M18 14v5.5H4.5V6H10"/></symbol>
+    <symbol id="i-finder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h3.6l2 2h7.4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/><path d="M9.5 12.5h5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15"/><path d="M9.5 7V4.5h5V7"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10Z"/><path d="M13.5 6.5 17.5 10.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 0 4 22.5Z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v17h4.5a2.5 2.5 0 0 1 2.5 2.5Z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M6 10l6-6 6 6"/></symbol>
+  </svg>
+
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="知识库侧边栏">
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9.5 6.5 3.5 12l6 5.5M14.5 6.5 20.5 12l-6 5.5"/></svg>
+        </div>
+        <div class="brand-text">
+          <h1>HTML Vault</h1>
+          <p>Local knowledge base</p>
+        </div>
+        <button class="icon-btn brand-add" id="addVaultBtn" type="button" title="添加本地文件夹" aria-label="添加本地文件夹">
+          <svg class="i"><use href="#i-plus"/></svg>
+        </button>
+      </header>
+
+      <div class="vault-switch">
+        <button class="vault-btn" id="vaultToggle" type="button" aria-haspopup="true" aria-expanded="false">
+          <span class="vault-glyph" aria-hidden="true"><svg class="i"><use href="#i-book"/></svg></span>
+          <span class="vault-meta">
+            <strong id="vaultName">未添加知识库</strong>
+            <small id="vaultPath">选择一个本地文件夹</small>
+          </span>
+          <svg class="i chevron"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="vault-menu" id="vaultMenu" hidden></div>
+      </div>
+
+      <div class="search" id="searchBox">
+        <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="searchInput" type="search" placeholder="搜索笔记…" autocomplete="off" spellcheck="false" aria-label="搜索笔记">
+        <kbd>/</kbd>
+      </div>
+
+      <div class="list-head">
+        <span id="listLabel">全部笔记</span>
+        <span class="list-count" id="listCount"></span>
+      </div>
+
+      <nav class="note-list" id="noteList" aria-label="笔记列表"></nav>
+
+      <footer class="sidebar-foot">
+        <span id="scanInfo">尚未添加知识库</span>
+        <button class="text-btn" id="sidebarRefreshBtn" type="button">
+          <svg class="i"><use href="#i-refresh"/></svg>
+          <span>刷新</span>
+        </button>
+      </footer>
+    </aside>
+
+    <div class="scrim" id="scrim" hidden></div>
+
+    <main class="stage">
+      <header class="topbar">
+        <button class="icon-btn sidebar-toggle" id="menuBtn" type="button" title="收起侧边栏" aria-label="收起侧边栏" aria-expanded="true" aria-controls="sidebar">
+          <svg class="i"><use href="#i-menu"/></svg>
+        </button>
+        <div class="crumbs" id="crumbs">
+          <span class="crumb-muted">HTML Vault</span>
+        </div>
+        <div class="actions">
+          <button class="btn" id="revealBtn" type="button" title="在 Finder 中显示">
+            <svg class="i"><use href="#i-finder"/></svg>
+            <span>Finder</span>
+          </button>
+          <button class="btn btn-primary" id="openTabBtn" type="button" title="在新标签页打开">
+            <svg class="i"><use href="#i-external"/></svg>
+            <span>新标签页</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="viewer" id="viewer">
+        <div class="frame-card">
+          <iframe id="noteFrame" class="note-frame" title="笔记内容" hidden
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads allow-popups-to-escape-sandbox"></iframe>
+          <div class="pdf-reader" id="pdfReader" hidden>
+            <div class="pdf-toolbar">
+              <div class="pdf-group">
+                <button class="pdf-btn" id="pdfPrev" type="button" title="上一页" aria-label="上一页">‹</button>
+                <span class="pdf-pagebox">
+                  <input class="pdf-page-input" id="pdfPageNum" type="text" inputmode="numeric" autocomplete="off" value="1" aria-label="页码">
+                  <span class="pdf-sep">/</span>
+                  <span id="pdfPageCount">–</span>
+                </span>
+                <button class="pdf-btn" id="pdfNext" type="button" title="下一页" aria-label="下一页">›</button>
+              </div>
+              <div class="pdf-group">
+                <button class="pdf-btn" id="pdfZoomOut" type="button" title="缩小" aria-label="缩小">−</button>
+                <span class="pdf-zoom-label" id="pdfZoomLabel">100%</span>
+                <button class="pdf-btn" id="pdfZoomIn" type="button" title="放大" aria-label="放大">+</button>
+                <button class="pdf-btn pdf-fit" id="pdfFit" type="button" title="适应宽度" aria-label="适应宽度">适应</button>
+              </div>
+              <div class="pdf-group pdf-group-end">
+                <a class="pdf-btn pdf-download" id="pdfDownload" href="#" download title="下载 PDF" aria-label="下载 PDF">
+                  <svg class="i"><use href="#i-arrow-down"/></svg>
+                </a>
+              </div>
+            </div>
+            <div class="pdf-stage" id="pdfStage">
+              <div class="pdf-pages" id="pdfPages"></div>
+            </div>
+            <div class="pdf-loading" id="pdfLoading">正在加载 PDF…</div>
+          </div>
+        </div>
+        <div class="empty" id="emptyState"></div>
+        <div class="loading-bar" aria-hidden="true"></div>
+      </section>
+    </main>
+  </div>
+
+
+  <div class="modal" id="folderModal" hidden>
+    <div class="modal-scrim" data-close-modal></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="folderModalTitle">
+      <header class="modal-head">
+        <div>
+          <h2 id="folderModalTitle">添加知识库</h2>
+          <p class="modal-desc">输入这台电脑上的文件夹路径，或从下面的目录逐层进入。不需要远程桌面。</p>
+        </div>
+        <button class="icon-btn modal-close" type="button" data-close-modal aria-label="关闭">
+          <svg class="i"><use href="#i-close"/></svg>
+        </button>
+      </header>
+
+      <form class="path-form" id="folderForm">
+        <div class="path-field">
+          <svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>
+          <input id="folderPathInput" type="text" spellcheck="false" autocomplete="off" autocapitalize="off"
+            placeholder="/Users/你/Notes 或 ~/Notes" aria-label="知识库文件夹路径">
+        </div>
+        <button class="btn" type="submit">转到</button>
+      </form>
+
+      <div class="quick-jumps" id="quickJumps">
+        <button type="button" data-jump="~">主目录</button>
+        <button type="button" data-jump="~/Desktop">桌面</button>
+        <button type="button" data-jump="~/Documents">文稿</button>
+        <button type="button" data-jump="~/Downloads">下载</button>
+      </div>
+
+      <div class="dir-browser">
+        <div class="dir-browser-head">
+          <button class="browse-up" id="folderUp" type="button" title="上一级" aria-label="上一级">
+            <svg class="i"><use href="#i-arrow-up"/></svg>
+          </button>
+          <span class="browse-path" id="browsePath">~</span>
+          <span class="dir-count" id="dirCount"></span>
+        </div>
+        <div class="dir-list" id="dirList" aria-label="子文件夹"></div>
+      </div>
+
+      <p class="modal-error" id="folderError" hidden></p>
+
+      <footer class="modal-foot">
+        <span class="modal-note" id="folderNote"></span>
+        <div class="modal-actions">
+          <button class="btn" type="button" data-close-modal>取消</button>
+          <button class="btn btn-primary" id="folderAddBtn" type="button">添加此文件夹</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
